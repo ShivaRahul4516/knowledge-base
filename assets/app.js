@@ -1,17 +1,135 @@
 const KEY="ssr-kb-v4-complete-tree";
 let state={folders:[],articles:[],trash:[]}, connectedDir=null, editingId=null, editingFormat="markdown", contextTarget=null;
+let kbSupabase=null, kbSession=null, kbIsAdmin=false, kbSaveQueue=Promise.resolve();
+if(window.supabase?.createClient && window.KB_SUPABASE_CONFIG){
+  kbSupabase=window.supabase.createClient(window.KB_SUPABASE_CONFIG.url,window.KB_SUPABASE_CONFIG.publishableKey);
+}
 
 const $=id=>document.getElementById(id);
 function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random()}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")}
-function saveState(){localStorage.setItem(KEY,JSON.stringify(state))}
+function saveState(){
+  // Keep a local recovery copy, then synchronize to Supabase for Admin users.
+  localStorage.setItem(KEY,JSON.stringify(state));
+  if(kbSupabase && kbIsAdmin){
+    const snapshot={folders:state.folders.map(x=>({...x})),articles:state.articles.map(x=>({...x})),trash:state.trash.map(x=>({...x}))};
+    kbSaveQueue=kbSaveQueue.then(()=>syncStateToSupabase(snapshot)).catch(err=>{
+      console.error("Supabase save failed:",err);
+      showCloudStatus("Cloud save failed — local backup retained");
+    });
+  }
+}
+function rowToFolder(row){
+  if(row.payload && row.payload.id) return row.payload;
+  return {id:row.id,name:row.name,parent:row.parent_id??null,order:row.sort_order??0};
+}
+function rowToArticle(row){
+  if(row.payload && row.payload.id) return row.payload;
+  return {id:row.id,folder:row.folder_id,title:row.title,content:row.content??"",
+    contentFormat:row.content_format??"markdown",sourceFormat:row.source_format??null,
+    path:row.source_path??null,order:row.sort_order??0};
+}
+async function syncTable(table,items){
+  let rows=[];
+  if(table==="kb_folders"){
+    rows=items.map(item=>({
+      id:item.id,name:item.name,parent_id:item.parent??null,
+      sort_order:Number(item.order??0),payload:item,updated_at:new Date().toISOString()
+    }));
+  }else if(table==="kb_articles"){
+    rows=items.map(item=>({
+      id:item.id,folder_id:item.folder,title:item.title,content:item.content??"",
+      content_format:item.contentFormat??"markdown",source_format:item.sourceFormat??null,
+      source_path:item.path??null,sort_order:Number(item.order??0),
+      payload:item,updated_at:new Date().toISOString()
+    }));
+  }else if(table==="kb_trash"){
+    rows=items.map(item=>{
+      if(!item._cloudId)item._cloudId=crypto.randomUUID();
+      return {id:item._cloudId,item_type:item.type??"unknown",payload:item,updated_at:new Date().toISOString()};
+    });
+  }
+  if(rows.length){
+    const {error}=await kbSupabase.from(table).upsert(rows,{onConflict:"id"});
+    if(error)throw error;
+  }
+  const {data:existing,error:readError}=await kbSupabase.from(table).select("id");
+  if(readError)throw readError;
+  const keep=new Set(rows.map(x=>x.id));
+  const stale=(existing||[]).map(x=>x.id).filter(id=>!keep.has(id));
+  if(stale.length){
+    const {error}=await kbSupabase.from(table).delete().in("id",stale);
+    if(error)throw error;
+  }
+}
+async function syncStateToSupabase(snapshot){
+  await syncTable("kb_folders",snapshot.folders);
+  await syncTable("kb_articles",snapshot.articles);
+  await syncTable("kb_trash",snapshot.trash);
+  showCloudStatus("Synced to Supabase");
+}
+function showCloudStatus(message){
+  let el=document.getElementById("kbCloudStatus");
+  if(!el){el=document.createElement("span");el.id="kbCloudStatus";el.style.cssText="font-size:12px;color:var(--muted,#64748b);align-self:center";document.querySelector(".top-actions")?.prepend(el);}
+  if(el)el.textContent=message;
+}
+function addAuthControl(){
+  const actions=document.querySelector(".top-actions");
+  if(!actions || document.getElementById("kbAuthBtn"))return;
+  const b=document.createElement("button");b.id="kbAuthBtn";b.className="secondary";b.type="button";
+  b.textContent=kbIsAdmin?"Admin · Sign out":"Admin sign in";
+  b.addEventListener("click",async()=>{
+    if(!kbSupabase){alert("Supabase client did not load. Check your internet connection.");return;}
+    if(kbSession){
+      const {error}=await kbSupabase.auth.signOut();if(error){alert(error.message);return;}
+      kbSession=null;kbIsAdmin=false;location.reload();return;
+    }
+    const email=prompt("Admin email address:");if(!email)return;
+    const password=prompt("Admin password:");if(!password)return;
+    const {data,error}=await kbSupabase.auth.signInWithPassword({email,password});
+    if(error){alert("Sign-in failed: "+error.message);return;}
+    kbSession=data.session;await refreshKbRole();location.reload();
+  });
+  actions.prepend(b);
+}
+async function refreshKbRole(){
+  if(!kbSupabase)return;
+  const {data:{session}}=await kbSupabase.auth.getSession();
+  kbSession=session;
+  kbIsAdmin=false;
+  if(session){
+    const {data,error}=await kbSupabase.from("kb_user_roles").select("role").eq("user_id",session.user.id).maybeSingle();
+    if(error)console.warn("Could not read user role:",error.message);
+    kbIsAdmin=data?.role==="admin";
+  }
+  addAuthControl();
+  applyKbPermissions();
+}
+function applyKbPermissions(){
+  const editable=["manageBtn","folderNewSubBtn","folderNewArticleBtn","articleEditBtn","articleNewSubBtn","articleNewBtn","articleDeleteBtn"];
+  editable.forEach(id=>{const el=$(id);if(el)el.style.display=kbIsAdmin?"":"none";});
+  ["manageView","recycleView"].forEach(id=>{const el=$(id);if(el)el.style.display=kbIsAdmin?"":"none";});
+  const auth=document.getElementById("kbAuthBtn");if(auth)auth.textContent=kbIsAdmin?"Admin · Sign out":"Admin sign in";
+}
 
 // Image binaries live in IndexedDB (not localStorage) so larger images do not
 // exhaust the browser's small localStorage quota.
 const ASSET_DB="technical-kb-assets", ASSET_STORE="images";
 function openAssetDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(ASSET_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(ASSET_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function putAsset(id,blob){const db=await openAssetDB();return new Promise((resolve,reject)=>{const tx=db.transaction(ASSET_STORE,"readwrite");tx.objectStore(ASSET_STORE).put(blob,id);tx.oncomplete=()=>{db.close();resolve(id)};tx.onerror=()=>{db.close();reject(tx.error)}})}
-async function getAsset(id){const db=await openAssetDB();return new Promise((resolve,reject)=>{const tx=db.transaction(ASSET_STORE,"readonly"),req=tx.objectStore(ASSET_STORE).get(id);req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function putAsset(id,blob){
+  if(kbSupabase && kbIsAdmin){
+    const {error}=await kbSupabase.storage.from("kb-images").upload(id,blob,{upsert:true,contentType:blob.type||"application/octet-stream"});
+    if(error)throw error;
+  }
+  const db=await openAssetDB();return new Promise((resolve,reject)=>{const tx=db.transaction(ASSET_STORE,"readwrite");tx.objectStore(ASSET_STORE).put(blob,id);tx.oncomplete=()=>{db.close();resolve(id)};tx.onerror=()=>{db.close();reject(tx.error)}});
+}
+async function getAsset(id){
+  const db=await openAssetDB();
+  const local=await new Promise((resolve,reject)=>{const tx=db.transaction(ASSET_STORE,"readonly"),req=tx.objectStore(ASSET_STORE).get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();});
+  if(local)return local;
+  if(kbSupabase){const {data}=kbSupabase.storage.from("kb-images").getPublicUrl(id);try{const response=await fetch(data.publicUrl);if(response.ok)return await response.blob()}catch(e){console.warn("Cloud image unavailable",e)}}
+  return null;
+}
 async function storeDataUrl(dataUrl){const [meta,data]=dataUrl.split(",");const mime=(meta.match(/data:(.*?);base64/)||[])[1]||"image/png";const binary=atob(data);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const id=uid();await putAsset(id,new Blob([bytes],{type:mime}));return id}
 async function hydrateImages(root){for(const img of root.querySelectorAll('img[src^="kbasset:"]')){const id=img.getAttribute("src").slice(8);try{const blob=await getAsset(id);if(blob)img.src=URL.createObjectURL(blob);else img.alt=(img.alt||"Image")+" (missing image file)"}catch(err){console.warn("Could not load stored image",err)}}}
 function cleanDocxHtml(html){const parsed=new DOMParser().parseFromString(html,"text/html");const allowed=new Set(["P","BR","H1","H2","H3","H4","UL","OL","LI","STRONG","B","EM","I","U","BLOCKQUOTE","TABLE","THEAD","TBODY","TR","TH","TD","A","IMG","PRE","CODE"]);function clean(node){for(const child of [...node.children]){if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);continue}for(const attr of [...child.attributes]){if(child.tagName==="IMG"&&attr.name==="src"&&(/^(data:image\/|kbasset:)/i).test(attr.value))continue;if(child.tagName==="A"&&attr.name==="href"&&/^https?:|^mailto:/i.test(attr.value))continue;child.removeAttribute(attr.name)}clean(child)}}clean(parsed.body);return parsed.body.innerHTML}
@@ -19,31 +137,33 @@ function cleanDocxHtml(html){const parsed=new DOMParser().parseFromString(html,"
 async function loadState(){
   let savedState=null;
   const saved=localStorage.getItem(KEY);
-  if(saved){
+  if(saved){try{const parsed=JSON.parse(saved);if(Array.isArray(parsed.folders)&&Array.isArray(parsed.articles))savedState=parsed;}catch(e){console.warn("Saved browser data could not be read.",e)}}
+  if(kbSupabase){
     try{
-      const parsed=JSON.parse(saved);
-      if(Array.isArray(parsed.folders)&&Array.isArray(parsed.articles)) savedState=parsed;
-    }catch(e){console.warn("Saved browser data could not be read.",e)}
+      await refreshKbRole();
+      const [{data:folderRows,error:fe},{data:articleRows,error:ae}]=await Promise.all([
+        kbSupabase.from("kb_folders").select("*").order("sort_order"),
+        kbSupabase.from("kb_articles").select("*").order("sort_order")
+      ]);
+      if(fe)throw fe;if(ae)throw ae;
+      if((folderRows||[]).length || (articleRows||[]).length){
+        let trashRows=[];
+        if(kbIsAdmin){const {data,error}=await kbSupabase.from("kb_trash").select("*").order("deleted_at");if(error)throw error;trashRows=data||[];}
+        state={folders:(folderRows||[]).map(rowToFolder),articles:(articleRows||[]).map(rowToArticle),trash:trashRows.map(x=>x.payload)};
+        localStorage.setItem(KEY,JSON.stringify(state));showCloudStatus("Connected to Supabase");return;
+      }
+    }catch(err){console.warn("Supabase content load failed; using published content:",err.message);showCloudStatus("Cloud connection unavailable");}
   }
   try{
     const response=await fetch("content-index.json",{cache:"no-store"});
     if(!response.ok)throw new Error("No published content-index.json found.");
     const data=await response.json();
     if(!Array.isArray(data.folders)||!Array.isArray(data.articles))throw new Error("Unexpected content-index.json format.");
-    // Published repository entries take precedence; browser-only entries and trash remain.
-    const mergeById=(published,local)=>{
-      const merged=new Map((local||[]).map(item=>[item.id,item]));
-      for(const item of (published||[])) merged.set(item.id,item);
-      return [...merged.values()];
-    };
-    state={
-      folders:mergeById(data.folders,savedState?.folders),
-      articles:mergeById(data.articles,savedState?.articles),
-      trash:Array.isArray(savedState?.trash)?savedState.trash:[]
-    };
-    saveState();
+    const mergeById=(published,local)=>{const merged=new Map((local||[]).map(item=>[item.id,item]));for(const item of (published||[]))merged.set(item.id,item);return [...merged.values()];};
+    state={folders:mergeById(data.folders,savedState?.folders),articles:mergeById(data.articles,savedState?.articles),trash:Array.isArray(savedState?.trash)?savedState.trash:[]};
+    localStorage.setItem(KEY,JSON.stringify(state));
   }catch(err){
-    if(savedState){state={folders:savedState.folders,articles:savedState.articles,trash:Array.isArray(savedState.trash)?savedState.trash:[]};}
+    if(savedState)state={folders:savedState.folders,articles:savedState.articles,trash:Array.isArray(savedState.trash)?savedState.trash:[]};
     else state={folders:[],articles:[],trash:[]};
     console.info("Using saved browser content because the published index could not be refreshed:",err.message);
   }
