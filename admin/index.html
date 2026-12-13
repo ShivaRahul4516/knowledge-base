@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+
+  <title>Admin Login | Technical Knowledge Hub</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 15% 15%, #263d65, transparent 42%),
+        radial-gradient(circle at 85% 85%, #26345c, transparent 40%),
+        #101827;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 42px 36px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 22px;
+      background: rgba(255,255,255,.075);
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .brand-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #4779e8, #8058dc);
+      box-shadow: 0 10px 30px #4779e855;
+      font-size: 27px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 25px;
+      letter-spacing: -.6px;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: #aab8ce;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 21px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      color: #dce5f3;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      padding: 0 14px;
+      border: 1px solid #42516a;
+      border-radius: 10px;
+      outline: none;
+      background: rgba(10,18,32,.65);
+      color: white;
+      font-size: 14px;
+    }
+
+    input::placeholder {
+      color: #8190a7;
+    }
+
+    input:focus {
+      border-color: #7198ff;
+      box-shadow: 0 0 0 3px #4779e833;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 13px;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: #a9c3ff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 51px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      background: linear-gradient(100deg, #4779e8, #7358d8);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px #4779e844;
+    }
+
+    .login-button:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      display: block;
+      color: #ffc2c2;
+      background: #7f1d1d44;
+      border: 1px solid #ef444455;
+    }
+
+    .message.success {
+      display: block;
+      color: #b7f7d0;
+      background: #14532d44;
+      border: 1px solid #22c55e55;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #ffffff18;
+      text-align: center;
+      color: #8493aa;
+      font-size: 12px;
+    }
+
+    .footer a {
+      display: inline-block;
+      margin-top: 12px;
+      color: #a9c3ff;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 34px 23px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+
+    <header class="brand">
+      <div class="brand-icon">K</div>
+
+      <h1>Administrator Login</h1>
+
+      <p class="subtitle">
+        Technical Knowledge Hub<br>
+        Sign in to access the administration portal.
+      </p>
+    </header>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your admin email"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+
+        <div class="password-wrap">
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            class="toggle-password"
+            id="togglePassword"
+            type="button"
+          >Show</button>
+        </div>
+      </div>
+
+      <button
+        class="login-button"
+        id="loginButton"
+        type="submit"
+      >
+        Sign in securely
+      </button>
+
+      <div
+        id="message"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <footer class="footer">
+      Restricted administrator access
+
+      <br>
+
+      <a href="../index.html">
+        ← Back to Knowledge Hub
+      </a>
+    </footer>
+
+  </main>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Existing project configuration -->
+  <script src="../assets/supabase-config.js"></script>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+    const togglePassword = document.getElementById("togglePassword");
+
+    const config = window.KB_SUPABASE_CONFIG;
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    if (
+      !window.supabase ||
+      !config?.url ||
+      !config?.publishableKey
+    ) {
+      showMessage(
+        "Supabase configuration could not be loaded. Check supabase-config.js.",
+        "error"
+      );
+
+      loginButton.disabled = true;
+    }
+
+    const supabaseClient =
+      window.supabase && config?.url && config?.publishableKey
+        ? window.supabase.createClient(
+            config.url,
+            config.publishableKey
+          )
+        : null;
+
+    togglePassword.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePassword.textContent = isPassword ? "Hide" : "Show";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!supabaseClient) return;
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Verifying...";
+      message.className = "message";
+
+      try {
+        // Step 1: Authenticate with Supabase
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+          });
+
+        if (error) throw error;
+
+        // Step 2: Verify the user's role
+        const { data: roleData, error: roleError } =
+          await supabaseClient
+            .from("kb_user_roles")
+            .select("role")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+        if (roleError) throw roleError;
+
+        // Step 3: Reject non-admin accounts
+        if (roleData?.role !== "admin") {
+          await supabaseClient.auth.signOut();
+
+          throw new Error(
+            "Access denied. This account is not an administrator."
+          );
+        }
+
+        // Step 4: Successful admin authentication
+        showMessage(
+          "Administrator verified. Redirecting...",
+          "success"
+        );
+
+        // Temporary redirect until the separate dashboard is connected.
+        window.location.href = "../index.html?admin=1";
+
+      } catch (error) {
+        showMessage(
+          error.message || "Login failed. Please try again.",
+          "error"
+        );
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign in securely";
+      }
+    });
+  </script>
+
+</body>
+</html>
