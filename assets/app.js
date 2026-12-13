@@ -73,38 +73,135 @@ function showCloudStatus(message){
   if(!el){el=document.createElement("span");el.id="kbCloudStatus";el.style.cssText="font-size:12px;color:var(--muted,#64748b);align-self:center";document.querySelector(".top-actions")?.prepend(el);}
   if(el)el.textContent=message;
 }
-function addAuthControl(){
-  const actions=document.querySelector(".top-actions");
-  if(!actions || document.getElementById("kbAuthBtn"))return;
-  const b=document.createElement("button");b.id="kbAuthBtn";b.className="secondary";b.type="button";
-  b.textContent=kbIsAdmin?"Admin · Sign out":"Admin sign in";
-  b.addEventListener("click",async()=>{
-    if(!kbSupabase){alert("Supabase client did not load. Check your internet connection.");return;}
-    if(kbSession){
-      const {error}=await kbSupabase.auth.signOut();if(error){alert(error.message);return;}
-      kbSession=null;kbIsAdmin=false;location.reload();return;
+function addAuthControl() {
+  const actions = document.querySelector(".top-actions");
+
+  if (!actions || document.getElementById("kbAuthBtn")) return;
+
+  const b = document.createElement("button");
+  b.id = "kbAuthBtn";
+  b.className = "secondary";
+  b.type = "button";
+  b.textContent = kbIsAdmin ? "Admin · Sign out" : "Admin sign in";
+
+  b.addEventListener("click", async () => {
+    if (!kbSupabase) {
+      alert("Supabase client did not load. Check your internet connection.");
+      return;
     }
-    const email=prompt("Admin email address:");if(!email)return;
-    const password=prompt("Admin password:");if(!password)return;
-    const {data,error}=await kbSupabase.auth.signInWithPassword({email,password});
-    if(error){alert("Sign-in failed: "+error.message);return;}
-    kbSession=data.session;await refreshKbRole();location.reload();
+
+    // Sign out
+    if (kbSession) {
+      const { error } = await kbSupabase.auth.signOut();
+
+      if (error) {
+        alert("Sign-out failed: " + error.message);
+        return;
+      }
+
+      kbSession = null;
+      kbIsAdmin = false;
+      location.reload();
+      return;
+    }
+
+    // Get email
+    const email = prompt("Admin email address:");
+    if (!email || !email.trim()) return;
+
+    // Password recovery
+    const recover = confirm(
+      "Forgot your password?\n\nOK = Send password recovery email\nCancel = Sign in normally"
+    );
+
+    if (recover) {
+      const { error } =
+        await kbSupabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo:
+            "https://shivarahul4516.github.io/knowledge-base/reset-password.html"
+        });
+
+      if (error) {
+        alert("Password recovery failed: " + error.message);
+      } else {
+        alert("Recovery email sent. Check your inbox.");
+      }
+
+      return;
+    }
+
+    // Normal sign-in
+    const password = prompt("Admin password:");
+    if (!password) return;
+
+    const { data, error } =
+      await kbSupabase.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+
+    if (error) {
+      alert("Sign-in failed: " + error.message);
+      return;
+    }
+
+    kbSession = data.session;
+
+    await refreshKbRole();
+
+    // Reject non-administrator accounts
+    if (!kbIsAdmin) {
+      await kbSupabase.auth.signOut();
+      kbSession = null;
+      kbIsAdmin = false;
+
+      alert("Access denied. Only Administrators can sign in to the management interface.");
+      location.reload();
+      return;
+    }
+
+    location.reload();
   });
+
   actions.prepend(b);
 }
-async function refreshKbRole(){
-  if(!kbSupabase)return;
-  const {data:{session}}=await kbSupabase.auth.getSession();
-  kbSession=session;
-  kbIsAdmin=false;
-  if(session){
-    const {data,error}=await kbSupabase.from("kb_user_roles").select("role").eq("user_id",session.user.id).maybeSingle();
-    if(error)console.warn("Could not read user role:",error.message);
-    kbIsAdmin=data?.role==="admin";
+
+async function refreshKbRole() {
+  if (!kbSupabase) return;
+
+  const { data: { session }, error: sessionError } =
+    await kbSupabase.auth.getSession();
+
+  if (sessionError) {
+    console.error("Session verification failed:", sessionError);
+    kbSession = null;
+    kbIsAdmin = false;
+    addAuthControl();
+    applyKbPermissions();
+    return;
   }
+
+  kbSession = session;
+  kbIsAdmin = false;
+
+  if (session) {
+    const { data, error } = await kbSupabase
+      .from("kb_user_roles")
+      .select("role")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Could not verify user role:", error.message);
+    } else {
+      kbIsAdmin = data?.role === "admin";
+    }
+  }
+
   addAuthControl();
   applyKbPermissions();
 }
+
 function applyKbPermissions(){
   const editable=["manageBtn","folderNewSubBtn","folderNewArticleBtn","articleEditBtn","articleNewSubBtn","articleNewBtn","articleDeleteBtn"];
   editable.forEach(id=>{const el=$(id);if(el)el.style.display=kbIsAdmin?"":"none";});
