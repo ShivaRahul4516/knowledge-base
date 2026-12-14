@@ -14,12 +14,6 @@
       "path": "01_ViciECM/Administration"
     },
     {
-      "id": "f-7ed74376af9bf113",
-      "name": "Configuration",
-      "parent": "f-d47c545cb858a66e",
-      "path": "01_ViciECM/Administration/Configuration"
-    },
-    {
       "id": "f-8623c8d1413557b1",
       "name": "Users & Groups",
       "parent": "f-d47c545cb858a66e",
