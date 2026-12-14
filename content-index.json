@@ -58,6 +58,13 @@
   ],
   "articles": [
     {
+      "id": "a-ef1859d278de784f",
+      "folder": "f-7ed74376af9bf113",
+      "title": "Password Rules",
+      "content": "# Password Rules\n\n## Purpose\n\nThe Password Rules page allows us to set the password requirements for users in the ECM software. It helps define password complexity, minimum password length, password expiry period, login attempt limits, and password reuse restrictions.\n\n## Procedure to Set Password Rules\n\n1. Navigate to the **Password Rules** page under Configuration.\n2. Enter the required **Minimum Length** for the password.\n3. Specify the minimum number of **Uppercase Alphabets**, **Lowercase Alphabets**, **Special Characters**, and **Digits** that must be included in the password.\n4. Enter the **Number Of Login Attempts** allowed for a user. Once the specified number of attempts is reached, the user's login account will be locked.\n5. Enter the required number of **Days To Expire**. After the specified number of days, the existing password expires, and the user will be prompted to change it.\n6. Enter the required **Password Repeat** value to specify how many times a user must change their password before being allowed to reuse a previously used password.\n7. Enter the **Stop Characters** that should not be allowed in the password. For example, if the character `@` is entered, users will not be allowed to include `@` in their passwords. Space is the default stop character.\n8. Click **Save** to save the configured password rules.\n\n## Buttons\n\n| Button | Description |\n|---|---|\n| **Save** | Click to save the configured password rules. |\n| **Default** | Click to retrieve the default values defined by the ECM software. |\n\n**Note:**\n- Fields marked with a red indicator are mandatory.\n- A value of 0 represents an optional value.\n- Use numbers to enter data in the numerical fields.\n- Use alphanumeric characters to enter data in the Stop Characters field.",
+      "path": "01_ViciECM/Administration/Configuration/Password Rules.txt"
+    },
+    {
       "id": "a-494c803fd2815976",
       "folder": "f-7ed74376af9bf113",
       "title": "Preferences",
