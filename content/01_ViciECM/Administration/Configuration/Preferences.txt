@@ -15,19 +15,19 @@ The Preferences page allows us to control the behaviour of a repository and conf
 
 The following are some of the preferences available in the ECM software.
 
-| Preference Name | Description | Value | Action |
-|---|---|:---:|:---:|
-| **24HOURFORMAT** | 0 – Displays time in 12-hour format with AM/PM. 1 – Displays time in 24-hour format. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **ALLOW_MULTIPLEDOCTYPES** | If this value is 1, multiple Document Types can be assigned to a document. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **ALLOWDUPJOBNAMEINWK** | Set this value to 1 to allow the same name for multiple jobs in Workflow. If the value is 0, duplicate job names are not allowed. | 0 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **ALLOWEDFILETYPES** | Specifies the allowed file extensions as comma-separated values. Example: .pdf,.xls,.txt | .doc,.docx,.xls,.xlsx,.jpg,.jpeg,.tiff,.tif,.png,.ppt,.pptx,.eml,.msg,.pdf,.txt | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **ALLOWEXTERNALUSER** | If the value is 0, External User fields are disabled. If the value is 1, External User fields are enabled. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **APPLYFOLDERMETATODOC** | If this value is 1, Metadata will be applied to folders and the documents within them. If the value is 0, Metadata will be applied to folders only. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **APPLYMDPREFERENCE** | Set this value to 1 if metadata needs to be added immediately after importing a document in the Web Application. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **DISALLOW_DUPLICATE_FILENAMES** | If the value is 0, duplicate document names are allowed in a cabinet/folder. If the value is 1, duplicate document names are not allowed during document import. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **INITIALDOCTYPE** | Sets the default Document Type. | SELECT | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **MULTIDOCSELECT** | 1 – Allows users to save metadata for multiple documents. 0 – Allows users to save metadata for a single document. Default value is 0. | — | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **WF_PRINT_ATTACHMENTS** | 1 – Displays workflow attachment details in Preview mode. 0 – Hides workflow attachment details in Preview mode. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **WF_PRINT_COMMENTS** | Provides the facility to print workflow comments in Preview mode. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **ENABLETASKMODULE** | 1 – Enable, 0 – Disable. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
-| **ENABLEBACKUP** | 1 – Enable Backup & Restore link, 0 – Disable Backup & Restore link. | 1 | [Update](http://vtpl-079/ViciECMSS/images/UpdateRow.png) |
+| Preference Name | Description |
+|---|---|
+| 24HOURFORMAT | Controls whether the time is displayed in 12-hour format (AM/PM) or 24-hour format. |
+| ALLOW_MULTIPLEDOCTYPES | Controls whether multiple Document Types can be assigned to a single document. |
+| ALLOWDUPJOBNAMEINWK | Controls whether multiple Workflow jobs can have the same name. |
+| ALLOWEDFILETYPES | Specifies the file extensions allowed for uploading documents. |
+| ALLOWEXTERNALUSER | Controls whether External User fields are enabled or disabled. |
+| APPLYFOLDERMETATODOC | Controls whether metadata is applied only to folders or to both folders and the documents within them. |
+| APPLYMDPREFERENCE | Controls whether metadata is added immediately after importing a document in the Web Application. |
+| DISALLOW_DUPLICATE_FILENAMES | Controls whether documents with duplicate names are allowed in a cabinet or folder during import. |
+| INITIALDOCTYPE | Specifies the default Document Type. |
+| MULTIDOCSELECT | Controls whether users can save metadata for multiple documents at once or only one document at a time. |
+| WF_PRINT_ATTACHMENTS | Controls whether Workflow attachment details are displayed in Preview mode for printing. |
+| WF_PRINT_COMMENTS | Controls the availability of Workflow comments in Preview mode for printing. |
+| ENABLETASKMODULE | Controls whether the Task module is enabled or disabled. |
+| ENABLEBACKUP | Controls whether the Backup & Restore link is available. |
