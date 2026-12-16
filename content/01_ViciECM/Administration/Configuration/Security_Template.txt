@@ -1,0 +1,84 @@
+# Configuration – Security Templates
+
+## 1. Overview
+
+The Security Templates page allows administrators to create and manage permission templates. A template contains a predefined set of permissions that can be assigned to users or groups.
+
+Instead of assigning individual permissions repeatedly, administrators can create a security template and assign it to the required users or groups. All permissions defined in the template will automatically be applied. Once created they will be accessible from the security window.
+
+## 2. Fields
+
+| Field         | Description                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Name\*        | Enter the name of the security template. Alphanumeric characters can be used.                                           |
+| Permissions\* | Displays the available permissions in the ECM application. Select the required permissions using the **Select** button. |
+
+**Note:** Fields marked with \* are mandatory.
+
+## 3. Available Permissions
+
+The following permissions are available when creating a security template.
+
+| Permission       | Description                                                                    | Repository / Folder | Document |
+| ---------------- | ------------------------------------------------------------------------------ | :-----------------: | :------: |
+| No Access        | Does not allow any of the permissions listed below.                            |         Yes         |    Yes   |
+| List Contents    | Allows viewing the list of items.                                              |         Yes         |    Yes   |
+| Search           | Allows List Contents and searching using content, metadata or combined search. |         Yes         |    Yes   |
+| View             | Allows List Contents and Search, plus viewing the document.                    |         Yes         |    Yes   |
+| Print            | Allows List Contents, Search and View, plus printing the document.             |         Yes         |    Yes   |
+| Download         | Allows saving the document on the local machine.                               |         Yes         |    Yes   |
+| Create Documents | Allows importing documents.                                                    |         Yes         |    No    |
+| Modify Documents | Allows modifying documents through Check-in and Check-out actions.             |         Yes         |    Yes   |
+| Rename           | Allows renaming the item.                                                      |         Yes         |    Yes   |
+| Delete Documents | Allows deleting documents from the repository.                                 |         Yes         |    Yes   |
+| Create Folders   | Allows creating repositories and folders.                                      |         Yes         |    No    |
+| Delete Folders   | Allows deleting repositories and folders.                                      |         Yes         |    No    |
+| View Security    | Allows viewing the assigned permissions.                                       |         Yes         |    Yes   |
+| Change Security  | Allows assigning or modifying permissions.                                     |         Yes         |    Yes   |
+| Take Ownership   | Allows assigning ownership to another user.                                    |         Yes         |    No    |
+| View Metadata    | Allows viewing the assigned metadata.                                          |         Yes         |    Yes   |
+| Edit Metadata    | Allows assigning or editing metadata.                                          |         Yes         |    Yes   |
+| Add To Workflow  | Allows adding documents to a workflow.                                         |         Yes         |    Yes   |
+| Add Annotations  | Allows adding annotations to documents.                                        |         Yes         |    Yes   |
+| Doc Expiry       | Allows deleting documents after a specified period or date.                    |         Yes         |    Yes   |
+| Revisioning      | Allows saving documents when they are under revision.                          |         Yes         |    Yes   |
+| Full Control     | Allows all the above permissions.                                              |         Yes         |    Yes   |
+
+## 4. Buttons
+
+| Button | Description                                                                         |
+| ------ | ----------------------------------------------------------------------------------- |
+| Add    | Creates a new security template using the entered details and selected permissions. |
+| Update | Updates the details of an existing security template.                               |
+| Clear  | Clears the entered details and selections.                                          |
+| Select | Opens the permission selection interface to select the required permissions.        |
+
+## 5. Security Templates Grid
+
+The existing security templates are displayed in a grid.
+
+### Columns
+
+| Column      | Description                                        |
+| ----------- | -------------------------------------------------- |
+| Name        | Displays the name of the security template.        |
+| Permissions | Displays the permissions assigned to the template. |
+| Edit        | Allows editing the selected security template.     |
+| Delete      | Allows deleting the selected security template.    |
+
+### Available Actions
+
+- **Edit:** Click the Edit icon to modify an existing template.
+- **Delete:** Click the Delete icon to delete an existing template.
+
+## 6. Filter Functionality
+
+The grid provides filtering options to search for existing security templates.
+
+## 7. Additional Information
+
+- Security templates help simplify permission management.
+- Multiple permissions can be grouped under a single template.
+- Templates can be assigned to users or groups.
+- Permissions can be configured for Repository/Folder and Document separately.
+- Existing templates can be edited or deleted.
