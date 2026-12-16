@@ -1,0 +1,38 @@
+# Configuration – Repository Email Parameters
+
+## 1. Overview
+
+These settings allow ViciECM to connect to an email server and send emails using the configured email account.
+
+## 2. Configuration Fields
+
+| Field                               | Description                                                     |
+| ----------------------------------- | --------------------------------------------------------------- |
+| From Email                          | Email address that will be used as the sender.                  |
+| Mail Server Authentication Required | Enable this option if the email server requires authentication. |
+| SMTP Username                       | Username used to authenticate with the mail server.             |
+| SMTP User Password                  | Password associated with the SMTP account.                      |
+| SMTP Host                           | Address of the SMTP mail server.                                |
+| Protocol                            | Select the connection protocol: None, SSL or TLS.               |
+| SMTP Port                           | Port number used to connect to the SMTP server.                 |
+| Alias Name                          | Name displayed as the sender's identity in outgoing emails.     |
+
+## 3. Available Actions
+
+| Button | Description                                                                               |
+| ------ | ----------------------------------------------------------------------------------------- |
+| Verify | Checks whether the configured email settings can successfully connect to the SMTP server. |
+| Save   | Saves the configured email parameters.                                                    |
+| Clear  | Clears the entered configuration details.                                                 |
+
+## 4. Procedure on how to re-validate the Repository Email Parameters.
+
+
+\- Uncheck the "Mail Server Authentication Required"
+\- Replace the "from email" with a different Email ID.
+\- Now check the "Mail Server Authentication Required"
+\- Enter the required SMTP Username and SMTP Password
+\- Now click on Verify.
+\- Expect Verification Success Message.
+
+The displayed configuration uses SSL, SMTP port 587, and Gmail as the SMTP host.
