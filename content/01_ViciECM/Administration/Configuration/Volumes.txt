@@ -1,0 +1,29 @@
+# Configuration – Volumes
+
+## 1. Overview
+
+It displays the configured storage volumes used by the current repository.
+
+## 2. Volume Details
+
+The page displays the following columns:
+
+| Column Name         | Description                                     |
+| ------------------- | ----------------------------------------------- |
+| Volume Label        | Name assigned to the volume.                    |
+| Volume Type         | Type of storage used by the volume.             |
+| Root Path           | Physical storage location of the volume.        |
+| Allotted Space (GB) | Total storage space allocated to the volume.    |
+| Used Up Space (GB)  | Storage space currently occupied.               |
+| Volume Status       | Current status of the volume (Active/Inactive). |
+
+## 3. Existing Volume Information
+
+| Property       | Value                      |
+| -------------- | -------------------------- |
+| Volume Label   | Vol1                       |
+| Volume Type    | Folder                     |
+| Root Path      | `D:\ViciECM\Volumes\Vol1\` |
+| Allotted Space | 20 GB                      |
+| Used Up Space  | 6.64 GB                    |
+| Volume Status  | Active                     |
