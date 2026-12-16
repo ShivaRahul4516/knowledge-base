@@ -1,0 +1,79 @@
+# Configuration – Repository Parameters
+
+## 1. Overview
+
+The Repository Parameters page contains settings that control different features and behaviours of ViciECM. Each parameter has a key, a description and a value that determines how the application behaves.
+
+## 2. Repository Parameters Grid
+
+| Column | Description                                                     |
+| ------ | --------------------------------------------------------------- |
+| Key    | Name of the repository parameter.                               |
+| Hint   | Explains the purpose of the parameter and its available values. |
+| Value  | Displays the currently configured value.                        |
+
+## 3. List of some Parameters
+
+### 3.1 BLANKSEARCHINDAYS
+
+Determines the number of days within which blank searches are restricted.
+
+\<text color="secondary" size="sm">Current value: 33\</text>
+
+### 3.2 BROWSETYPE
+
+Controls which version of the Browse interface is displayed.
+
+| Value | Behaviour                                              |
+| ----- | ------------------------------------------------------ |
+| 0     | Both – Default Page (Existing Browse) and Browse Beta. |
+| 1     | Existing Browse only.                                  |
+| 2     | Browse Beta only.                                      |
+| 3     | Both – Default Page and Browse Beta.                   |
+
+### 3.3 DASHBOARDTYPE
+
+Controls which version of the Dashboard interface is displayed.
+
+| Value | Behaviour                                                    |
+| ----- | ------------------------------------------------------------ |
+| 0     | Both – Default Page (Existing Dashboard) and Dashboard Beta. |
+| 1     | Existing Dashboard only.                                     |
+| 2     | Dashboard Beta only.                                         |
+| 3     | Both – Default Page and Dashboard Beta.                      |
+
+### 3.4 DF – Date Format
+
+Determines the date format used by the application for displaying and storing dates.
+
+| Value | Date Format |
+| ----- | ----------- |
+| 1     | DD/MM/YYYY  |
+| 2     | MM/DD/YYYY  |
+
+### 3.5 DISPLAYTIMEZONEINGMT
+
+Controls whether the application displays time in GMT or local server time.
+
+| Value | Behaviour                   |
+| ----- | --------------------------- |
+| 0     | Displays local server time. |
+| 1     | Displays time in GMT.       |
+
+### 3.6 INCUSNAMES
+
+Controls how usernames are displayed in the application.
+
+| Value | Behaviour                                                       |
+| ----- | --------------------------------------------------------------- |
+| 0     | Displays the username only.                                     |
+| 1     | Displays the full name followed by the username in parentheses. |
+
+## 4. Available Actions
+
+- **Edit:** Provides access to the parameter editing functionality.
+- **Reset:** The reset icon against each parameter allows the corresponding parameter to be reset.
+
+## 5. Filter Functionality
+
+- We can also use the filter functionality to identify any specific Keys. &#x20;
