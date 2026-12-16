@@ -72,6 +72,13 @@
       "path": "01_ViciECM/Administration/Configuration/Preferences.txt"
     },
     {
+      "id": "a-f1d188c5d45539f0",
+      "folder": "f-7ed74376af9bf113",
+      "title": "Repository_Mail_Parameters",
+      "content": "# Configuration – Repository Email Parameters\n\n## 1. Overview\n\nThese settings allow ViciECM to connect to an email server and send emails using the configured email account.\n\n## 2. Configuration Fields\n\n| Field                               | Description                                                     |\n| ----------------------------------- | --------------------------------------------------------------- |\n| From Email                          | Email address that will be used as the sender.                  |\n| Mail Server Authentication Required | Enable this option if the email server requires authentication. |\n| SMTP Username                       | Username used to authenticate with the mail server.             |\n| SMTP User Password                  | Password associated with the SMTP account.                      |\n| SMTP Host                           | Address of the SMTP mail server.                                |\n| Protocol                            | Select the connection protocol: None, SSL or TLS.               |\n| SMTP Port                           | Port number used to connect to the SMTP server.                 |\n| Alias Name                          | Name displayed as the sender's identity in outgoing emails.     |\n\n## 3. Available Actions\n\n| Button | Description                                                                               |\n| ------ | ----------------------------------------------------------------------------------------- |\n| Verify | Checks whether the configured email settings can successfully connect to the SMTP server. |\n| Save   | Saves the configured email parameters.                                                    |\n| Clear  | Clears the entered configuration details.                                                 |\n\n## 4. Procedure on how to re-validate the Repository Email Parameters.\n\n\n\\- Uncheck the \"Mail Server Authentication Required\"\n\\- Replace the \"from email\" with a different Email ID.\n\\- Now check the \"Mail Server Authentication Required\"\n\\- Enter the required SMTP Username and SMTP Password\n\\- Now click on Verify.\n\\- Expect Verification Success Message.\n\nThe displayed configuration uses SSL, SMTP port 587, and Gmail as the SMTP host.\n",
+      "path": "01_ViciECM/Administration/Configuration/Repository_Mail_Parameters.txt"
+    },
+    {
       "id": "a-1acee40715b5fa15",
       "folder": "f-7ed74376af9bf113",
       "title": "Security_Template",
