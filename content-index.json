@@ -72,6 +72,13 @@
       "path": "01_ViciECM/Administration/Configuration/Preferences.txt"
     },
     {
+      "id": "a-77985fd07f941635",
+      "folder": "f-7ed74376af9bf113",
+      "title": "Volumes",
+      "content": "# Configuration – Volumes\n\n## 1. Overview\n\nIt displays the configured storage volumes used by the current repository.\n\n## 2. Volume Details\n\nThe page displays the following columns:\n\n| Column Name         | Description                                     |\n| ------------------- | ----------------------------------------------- |\n| Volume Label        | Name assigned to the volume.                    |\n| Volume Type         | Type of storage used by the volume.             |\n| Root Path           | Physical storage location of the volume.        |\n| Allotted Space (GB) | Total storage space allocated to the volume.    |\n| Used Up Space (GB)  | Storage space currently occupied.               |\n| Volume Status       | Current status of the volume (Active/Inactive). |\n\n## 3. Existing Volume Information\n\n| Property       | Value                      |\n| -------------- | -------------------------- |\n| Volume Label   | Vol1                       |\n| Volume Type    | Folder                     |\n| Root Path      | `D:\\ViciECM\\Volumes\\Vol1\\` |\n| Allotted Space | 20 GB                      |\n| Used Up Space  | 6.64 GB                    |\n| Volume Status  | Active                     |\n",
+      "path": "01_ViciECM/Administration/Configuration/Volumes.txt"
+    },
+    {
       "id": "a-3faa5cb9e9865ba0",
       "folder": "f-8623c8d1413557b1",
       "title": "Active Sessions",
