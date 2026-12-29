@@ -1,0 +1,113 @@
+
+
+# ViciECM – Dashboard
+
+## 1. Dashboard Overview
+
+- Dashboard provides a tabular/graphical representation of various data from different modules across ViciECM.
+- A dropdown list allows us to check or uncheck different portlets.
+- When a portlet is checked, it appears on the Dashboard.
+- When a portlet is unchecked, it disappears from the Dashboard.
+
+## 2. Available Portlets
+
+### 1. All Jobs
+- Displays the top 5 latest records from **Workflow → All Jobs**.
+- **More:** Directs to Workflow → All Jobs page.
+
+### 2. Backup Details
+- Displays previously taken backup details of:
+  - Database
+  - Index
+  - Volume
+- **More:** Directs to Administration → Restore page.
+
+### 3. Bookmarks
+- Displays the top 5 latest bookmarked documents.
+- Displays:
+  - Format
+  - Document path
+  - Date/time when the document was bookmarked
+- Document path is a hyperlink that opens the document in the Document Viewer.
+
+### 4. Closed Jobs
+- Displays a priority-wise pictorial representation of jobs closed by the logged-in user, based on the selected Time Range.
+
+| Category | Description |
+|---|---|
+| Participated | Number of jobs on which the logged-in user has taken action. |
+| Viewable Jobs | Number of jobs viewed by the logged-in user. |
+
+### 5. Data Extraction
+- Displays a graphical representation of the number of pages allowed to go through the OCR process as documents are uploaded.
+- The **Super Admin** controls the maximum OCR page limit.
+
+### 6. Doc Notifications
+- When a document is configured for Doc Notifications, specific events can be selected.
+- Whenever those selected events occur, the configured user receives a notification at the configured email ID.
+
+### 7. Logged In Users
+- Displays a pie chart representing:
+  - Logged-in users
+  - Non-logged-in users
+- Also displays the total number of active users in the repository in text format.
+
+### 8. My Jobs
+- Displays the top 5 latest records from **Workflow → My Jobs**.
+- **More:** Directs to Workflow → My Jobs page.
+
+### 9. Pending Jobs
+- Displays a priority-wise pictorial representation of pending jobs assigned to the logged-in user, based on the selected Time Range.
+
+| Category | Description |
+|---|---|
+| My Jobs | Number of jobs on which the logged-in user has to take action. |
+| Viewable Jobs | Number of jobs viewed by the logged-in user. |
+
+- **More:** Directs to Workflow → My Jobs page.
+
+### 10. Shared
+- Displays the latest top 5 records shared with the logged-in user.
+- **More:** Directs to My → Shared With Me page.
+
+### 11. Saved Searches
+- From the Search module, users can search for something and reach the Results page.
+- The search can be saved by providing a name.
+- Displays the top 5 latest saved searches.
+- Displays the saved-search name as a hyperlink.
+- Clicking the hyperlink opens the saved search's Results page with the latest records.
+
+### 12. User Information
+Displays graphical information for both Named and Concurrent users.
+
+| User Type | Parameters |
+|---|---|
+| Named Users | Active Users, Inactive Users, Balance Users |
+| Concurrent Users | Active Users, Inactive Users, Balance Users |
+
+- Total of 6 graphical parameters.
+- Also displays:
+  - Licensed Named User count
+  - Licensed Concurrent User count
+
+### 13. Volume Information
+- Displays a graphical representation of:
+  - Used Space
+  - Balance Space
+- **More:** Directs to Configuration → Volumes page.
+
+## 3. Common Portlet Options
+
+Most portlets have the following three options:
+
+### 1. Expand / Collapse
+- Expands or collapses the portlet.
+
+### 2. More
+- Navigates to the related module page from which the portlet extracts its data.
+
+### 3. Close
+- Closes/removes the portlet from the Dashboard.
+- The corresponding portlet becomes unchecked in the dropdown list.
+- To display it again, check the portlet from the dropdown list.
+
