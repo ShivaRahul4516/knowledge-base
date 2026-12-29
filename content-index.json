@@ -26,6 +26,12 @@
       "path": "01_ViciECM/Administration/Users & Groups"
     },
     {
+      "id": "f-49269b6af29ebb7d",
+      "name": "Dashboard",
+      "parent": "f-d97ad05b9e8448ee",
+      "path": "01_ViciECM/Dashboard"
+    },
+    {
       "id": "f-c109ed41445d0d58",
       "name": "02_Deployment",
       "parent": null,
